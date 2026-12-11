@@ -6,8 +6,463 @@
     <title>Nike Air Max - Legendarna udobnost i stil</title>
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="favicon.png">
-    <!-- Vanjski CSS -->
-    <link rel="stylesheet" href="style.css">
+    <!-- Ugrađeni CSS -->
+    <style>
+        /* Osnovne postavke i varijable za Nike Air Max temu */
+        :root {
+            --bg-stranice: #f3f4f6;
+            --bg-kartice: #ffffff;
+            --bg-meki-naglasak: #f9fafb;
+            --tekst-glavni: #111827;
+            --tekst-sporedni: #4b5563;
+            --naglasak-crveni: #e11d48;
+            --naglasak-crveni-tamni: #be123c;
+            --naglasak-tamni: #09090b;
+            --obrub: #e5e7eb;
+            --sjena-meka: 0 4px 14px rgba(17, 24, 39, 0.06);
+            --sjena-izrazena: 0 12px 28px rgba(17, 24, 39, 0.12);
+            --radijus: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            color: var(--tekst-glavni);
+            background-color: var(--bg-stranice);
+        }
+
+        /* Zaglavlje, banner i navigacija */
+        header {
+            background-color: var(--bg-kartice);
+            border-bottom: 1px solid var(--obrub);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(17, 24, 39, 0.05);
+        }
+
+        #banner {
+            position: relative;
+            max-height: 440px;
+            overflow: hidden;
+            background-color: var(--naglasak-tamni);
+            color: #ffffff;
+        }
+
+        #banner img {
+            display: block;
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+            opacity: 0.48;
+        }
+
+        #banner h1,
+        #banner p {
+            position: relative;
+            z-index: 2;
+            max-width: 1120px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+
+        #banner h1 {
+            margin-top: -250px;
+            margin-bottom: 10px;
+            font-size: 3.1rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        #banner p {
+            margin-top: 0;
+            margin-bottom: 150px;
+            font-size: 1.2rem;
+            max-width: 680px;
+            margin-left: max(24px, calc((100% - 1120px) / 2 + 24px));
+            color: #f3f4f6;
+        }
+
+        nav {
+            background-color: var(--naglasak-tamni);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0 auto;
+            padding: 0 24px;
+            max-width: 1120px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        nav li {
+            margin: 0;
+        }
+
+        nav a {
+            display: block;
+            padding: 13px 18px;
+            color: #f9fafb;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-bottom: 3px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.06);
+            border-bottom-color: var(--naglasak-crveni);
+            outline: none;
+        }
+
+        /* Uklanjanje starih HTML <hr> linija radi čišćeg razmaka sekcija */
+        hr {
+            display: none;
+        }
+
+        /* Glavni sadržaj i sekcije */
+        main {
+            max-width: 1120px;
+            margin: 36px auto;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        section {
+            background-color: var(--bg-kartice);
+            border: 1px solid var(--obrub);
+            border-left: 5px solid var(--naglasak-crveni);
+            border-radius: var(--radijus);
+            padding: 32px;
+            box-shadow: var(--sjena-meka);
+        }
+
+        section h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--tekst-glavni);
+            letter-spacing: -0.01em;
+        }
+
+        section p {
+            margin-top: 0;
+            margin-bottom: 14px;
+            color: var(--tekst-sporedni);
+        }
+
+        section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Sekcija: O modelu */
+        #o-modelu article {
+            background-color: var(--bg-meki-naglasak);
+            border-radius: 10px;
+            padding: 20px 24px;
+            border: 1px solid var(--obrub);
+        }
+
+        /* Sekcija: Popularni modeli (mreža kartica) */
+        #popularni-modeli {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            align-items: stretch;
+        }
+
+        #popularni-modeli > h2 {
+            grid-column: 1 / -1;
+            margin-bottom: 4px;
+        }
+
+        #popularni-modeli article {
+            background-color: var(--bg-meki-naglasak);
+            border: 1px solid var(--obrub);
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        #popularni-modeli article:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--sjena-izrazena);
+            border-color: var(--naglasak-crveni);
+        }
+
+        #popularni-modeli article h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+            color: var(--tekst-glavni);
+        }
+
+        #popularni-modeli article img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            background-color: #e5e7eb;
+        }
+
+        /* Sekcija: Air tehnologija */
+        #tehnologija ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        #tehnologija li {
+            background-color: var(--bg-meki-naglasak);
+            border: 1px solid var(--obrub);
+            border-left: 4px solid var(--naglasak-tamni);
+            border-radius: 8px;
+            padding: 14px 16px;
+            color: var(--tekst-sporedni);
+        }
+
+        #tehnologija li strong {
+            color: var(--tekst-glavni);
+        }
+
+        /* Sekcija: Galerija */
+        #galerija {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        #galerija > h2 {
+            grid-column: 1 / -1;
+            margin-bottom: 4px;
+        }
+
+        #galerija figure {
+            margin: 0;
+            background-color: var(--bg-meki-naglasak);
+            border: 1px solid var(--obrub);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--sjena-meka);
+        }
+
+        #galerija img {
+            display: block;
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            background-color: #e5e7eb;
+        }
+
+        #galerija figcaption {
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--tekst-glavni);
+            border-top: 1px solid var(--obrub);
+        }
+
+        /* Sekcija: Kontakt / Obrazac */
+        #kontakt form {
+            max-width: 540px;
+            background-color: var(--bg-meki-naglasak);
+            border: 1px solid var(--obrub);
+            border-radius: 10px;
+            padding: 24px;
+        }
+
+        #kontakt label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--tekst-glavni);
+            font-size: 0.95rem;
+        }
+
+        #kontakt input[type="text"],
+        #kontakt input[type="email"],
+        #kontakt select {
+            width: 100%;
+            padding: 11px 14px;
+            margin-bottom: 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: var(--tekst-glavni);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #kontakt input[type="text"]:focus,
+        #kontakt input[type="email"]:focus,
+        #kontakt select:focus {
+            outline: none;
+            border-color: var(--naglasak-crveni);
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.15);
+        }
+
+        #kontakt button[type="submit"] {
+            background-color: var(--naglasak-crveni);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        #kontakt button[type="submit"]:hover,
+        #kontakt button[type="submit"]:focus {
+            background-color: var(--naglasak-crveni-tamni);
+            outline: none;
+        }
+
+        #kontakt button[type="submit"]:active {
+            transform: scale(0.99);
+        }
+
+        /* Podnožje stranice */
+        footer {
+            background-color: var(--naglasak-tamni);
+            color: #e5e7eb;
+            text-align: center;
+            padding: 28px 24px;
+            margin-top: 40px;
+            border-top: 4px solid var(--naglasak-crveni);
+        }
+
+        footer p {
+            margin: 6px 0;
+            font-size: 0.95rem;
+        }
+
+        footer strong {
+            color: #ffffff;
+        }
+
+        /* Prilagodba za tablete i manje ekrane */
+        @media (max-width: 900px) {
+            #popularni-modeli {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            #banner h1 {
+                font-size: 2.4rem;
+            }
+        }
+
+        /* Prilagodba za mobitele */
+        @media (max-width: 640px) {
+            header {
+                position: static;
+            }
+
+            #banner,
+            #banner img {
+                max-height: 280px;
+                height: 280px;
+            }
+
+            #banner h1 {
+                margin-top: -195px;
+                font-size: 1.9rem;
+                letter-spacing: 1px;
+            }
+
+            #banner p {
+                margin-bottom: 40px;
+                margin-left: 0;
+                font-size: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                padding: 0;
+                gap: 0;
+            }
+
+            nav a {
+                padding: 12px 18px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            nav a:hover,
+            nav a:focus {
+                border-bottom-color: rgba(255, 255, 255, 0.08);
+                border-left: 4px solid var(--naglasak-crveni);
+            }
+
+            main {
+                margin: 20px auto;
+                padding: 0 14px;
+                gap: 18px;
+            }
+
+            section {
+                padding: 20px 16px;
+                border-left-width: 4px;
+            }
+
+            section h2 {
+                font-size: 1.4rem;
+            }
+
+            #popularni-modeli,
+            #tehnologija ul,
+            #galerija {
+                grid-template-columns: 1fr;
+            }
+
+            #popularni-modeli article img,
+            #galerija img {
+                height: 200px;
+            }
+
+            #kontakt form {
+                padding: 16px;
+            }
+
+            #kontakt button[type="submit"] {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
 
