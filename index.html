@@ -42,19 +42,16 @@
             background-color: var(--bg-stranice);
         }
 
-        /* Zaglavlje, banner i navigacija */
+        /* Zaglavlje, kompaktni banner i navigacija (normalno skrolanje) */
         header {
             background-color: var(--bg-kartice);
             border-bottom: 1px solid var(--obrub);
-            position: sticky;
-            top: 0;
-            z-index: 100;
             box-shadow: 0 2px 10px rgba(17, 24, 39, 0.05);
         }
 
         #banner {
             position: relative;
-            max-height: 440px;
+            height: 220px;
             overflow: hidden;
             background-color: var(--naglasak-tamni);
             color: #ffffff;
@@ -63,9 +60,9 @@
         #banner img {
             display: block;
             width: 100%;
-            height: 440px;
+            height: 220px;
             object-fit: cover;
-            opacity: 0.48;
+            opacity: 0.45;
         }
 
         #banner h1,
@@ -80,19 +77,19 @@
         }
 
         #banner h1 {
-            margin-top: -250px;
-            margin-bottom: 10px;
-            font-size: 3.1rem;
+            margin-top: -155px;
+            margin-bottom: 6px;
+            font-size: 2.35rem;
             font-weight: 800;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
             color: #ffffff;
         }
 
         #banner p {
             margin-top: 0;
-            margin-bottom: 150px;
-            font-size: 1.2rem;
+            margin-bottom: 0;
+            font-size: 1.05rem;
             max-width: 680px;
             margin-left: max(24px, calc((100% - 1120px) / 2 + 24px));
             color: #f3f4f6;
@@ -120,7 +117,7 @@
 
         nav a {
             display: block;
-            padding: 13px 18px;
+            padding: 12px 18px;
             color: #f9fafb;
             text-decoration: none;
             font-weight: 600;
@@ -145,7 +142,7 @@
         /* Glavni sadržaj i sekcije */
         main {
             max-width: 1120px;
-            margin: 36px auto;
+            margin: 32px auto;
             padding: 0 24px;
             display: flex;
             flex-direction: column;
@@ -383,32 +380,26 @@
             }
 
             #banner h1 {
-                font-size: 2.4rem;
+                font-size: 2rem;
             }
         }
 
         /* Prilagodba za mobitele */
         @media (max-width: 640px) {
-            header {
-                position: static;
-            }
-
             #banner,
             #banner img {
-                max-height: 280px;
-                height: 280px;
+                height: 170px;
             }
 
             #banner h1 {
-                margin-top: -195px;
-                font-size: 1.9rem;
+                margin-top: -125px;
+                font-size: 1.55rem;
                 letter-spacing: 1px;
             }
 
             #banner p {
-                margin-bottom: 40px;
                 margin-left: 0;
-                font-size: 1rem;
+                font-size: 0.92rem;
             }
 
             nav ul {
