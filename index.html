@@ -398,7 +398,7 @@
             border-top: 1px solid var(--obrub);
         }
 
-        /* Sekcija: Kontaktni obrazac s HTML5 provjerom i demonstracijama unosa */
+        /* Sekcija: Kontaktni obrazac s HTML5 provjerom i demonstracijama */
         .kontakt-raspored {
             display: grid;
             grid-template-columns: 1.4fr 1fr;
@@ -837,4 +837,227 @@
                 <li><strong>Maksimalna amortizacija:</strong> Zračni jastučići učinkovito apsorbiraju udarce pri svakom koraku.</li>
                 <li><strong>Lakoća:</strong> Zrak zamjenjuje teže materijale bez gubitka stabilnosti i potpore.</li>
                 <li><strong>Izdržljivost:</strong> Dizajnirane da izdrže dugotrajno nošenje u svim uvjetima.</li>
-                <li><strong>Prepoznatljiv izgled:</strong> Vidljiva tehnologija koja spaja funkcionalnost i
+                <li><strong>Prepoznatljiv izgled:</strong> Vidljiva tehnologija koja spaja funkcionalnost i estetiku.</li>
+            </ul>
+
+            <div class="tablica-okvir">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Godina</th>
+                            <th>Vrsta Air jedinice</th>
+                            <th>Namjena</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Air Max 1</strong></td>
+                            <td>1987.</td>
+                            <td>Vidljiva jedinica u peti</td>
+                            <td>Svakodnevni klasik</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Air Max 90</strong></td>
+                            <td>1990.</td>
+                            <td>Povećana jedinica u peti</td>
+                            <td>Ulična moda i udobnost</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Air Max 95</strong></td>
+                            <td>1995.</td>
+                            <td>Prednji i stražnji zračni jastučić</td>
+                            <td>Dinamično hodanje i trčanje</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Air Max 97</strong></td>
+                            <td>1997.</td>
+                            <td>Zračni jastučić cijelom dužinom</td>
+                            <td>Cjelodnevno nošenje</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Air Max Plus</strong></td>
+                            <td>1998.</td>
+                            <td>Tuned Air sustav potpore</td>
+                            <td>Stabilnost i sportski stil</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Air Max 270</strong></td>
+                            <td>2018.</td>
+                            <td>270° lifestyle peta (32 mm)</td>
+                            <td>Maksimalna mekoća pri hodu</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <a class="poveznica-dalje" href="#galerija">Pogledaj galeriju snimki &rarr;</a>
+        </section>
+
+        <!-- Sekcija 4: Galerija s 4 snimke -->
+        <section id="galerija">
+            <div class="zaglavlje-sekcije">
+                <span class="oznaka-sekcije">Foto galerija</span>
+                <h2>Galerija detalja (4 snimke)</h2>
+                <p>Četiri odabrana prikaza detalja potplata, siluete i kultnih Air Max izdanja.</p>
+            </div>
+
+            <figure>
+                <img src="detalj-potplata.jpg" alt="Snimka 1: Detalj zračnog potplata">
+                <figcaption><strong>Snimka 1:</strong> Vidljiva Air Max zračna komora u potplatu.</figcaption>
+            </figure>
+
+            <figure>
+                <img src="kolekcija-air-max.jpg" alt="Snimka 2: Kolekcija Nike Air Max tenisica">
+                <figcaption><strong>Snimka 2:</strong> Različite generacije kultne Air Max obitelji.</figcaption>
+            </figure>
+
+            <figure>
+                <img src="air-max-90.jpg" alt="Snimka 3: Nike Air Max 90 Infrared detalj">
+                <figcaption><strong>Snimka 3:</strong> Prepoznatljivi kontrastni detalji modela Air Max 90.</figcaption>
+            </figure>
+
+            <figure>
+                <img src="air-max-97.jpg" alt="Snimka 4: Nike Air Max 97 linije potplata">
+                <figcaption><strong>Snimka 4:</strong> Aerodinamične linije i puni zračni potplat Air Max 97.</figcaption>
+            </figure>
+        </section>
+
+        <!-- Sekcija 5: Kontaktni obrazac s HTML5 provjerom unosa i demonstracijama -->
+        <section id="kontakt">
+            <span class="oznaka-sekcije">Kontakt i prijava</span>
+            <h2>Kontaktni obrazac s HTML5 provjerom unosa</h2>
+            <p>Ispuni obrazac za upit o dostupnosti modela ili pretplatu na obavijesti. Ispod svakog polja označena je demonstracija ispravnog unosa.</p>
+
+            <div class="kontakt-raspored">
+                <form action="#kontakt" method="post">
+                    <div class="polje-grupa">
+                        <label for="ime">Ime i prezime <span class="obavezno">*</span></label>
+                        <input
+                            type="text"
+                            id="ime"
+                            name="ime"
+                            placeholder="npr. Mata Niko Vrbanić"
+                            minlength="3"
+                            maxlength="50"
+                            pattern="[A-Za-zČčĆćŽžŠšĐđ\s\-]{3,50}"
+                            title="Unesite najmanje 3 slova (dozvoljena su slova, razmak i crtica)."
+                            required
+                        >
+                        <small class="demo-unos"><strong>Demonstracija unosa:</strong> <code>Mata Niko Vrbanić</code> (obavezno, 3–50 slova)</small>
+                    </div>
+
+                    <div class="polje-grupa">
+                        <label for="email">E-mail adresa <span class="obavezno">*</span></label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="npr. ime.prezime@domena.hr"
+                            title="Unesite ispravnu e-mail adresu sa znakom @."
+                            required
+                        >
+                        <small class="demo-unos"><strong>Demonstracija unosa:</strong> <code>mata.vrbanic@primjer.hr</code> (obavezno, mora sadržavati @)</small>
+                    </div>
+
+                    <div class="polje-grupa">
+                        <label for="telefon">Broj mobitela <span class="obavezno">*</span></label>
+                        <input
+                            type="tel"
+                            id="telefon"
+                            name="telefon"
+                            placeholder="npr. 091 234 5678"
+                            pattern="09[0-9][\s\-]?[0-9]{3}[\s\-]?[0-9]{3,4}"
+                            title="Unesite hrvatski broj mobitela u formatu 091 234 5678."
+                            required
+                        >
+                        <small class="demo-unos"><strong>Demonstracija unosa:</strong> <code>091 234 5678</code> (format 09X XXX XXXX)</small>
+                    </div>
+
+                    <div class="polje-grupa">
+                        <label for="velicina">Veličina tenisica (EU) <span class="obavezno">*</span></label>
+                        <input
+                            type="number"
+                            id="velicina"
+                            name="velicina"
+                            min="35"
+                            max="49"
+                            step="1"
+                            placeholder="npr. 43"
+                            title="Odaberite broj obuće između 35 i 49."
+                            required
+                        >
+                        <small class="demo-unos"><strong>Demonstracija unosa:</strong> <code>43</code> (cijeli broj od 35 do 49)</small>
+                    </div>
+
+                    <div class="polje-grupa">
+                        <label for="model">Odabrani Air Max model <span class="obavezno">*</span></label>
+                        <select id="model" name="model" required>
+                            <option value="">-- Odaberi model iz popisa --</option>
+                            <option value="am1">Nike Air Max 1 (1987.)</option>
+                            <option value="am90">Nike Air Max 90 (1990.)</option>
+                            <option value="am95">Nike Air Max 95 (1995.)</option>
+                            <option value="am97">Nike Air Max 97 (1997.)</option>
+                            <option value="amplus">Nike Air Max Plus TN (1998.)</option>
+                            <option value="am270">Nike Air Max 270 (2018.)</option>
+                        </select>
+                        <small class="demo-unos"><strong>Demonstracija unosa:</strong> Odabrati jedan od 6 ponuđenih modela</small>
+                    </div>
+
+                    <div class="polje-grupa">
+                        <label for="poruka">Poruka ili upit <span class="obavezno">*</span></label>
+                        <textarea
+                            id="poruka"
+                            name="poruka"
+                            rows="3"
+                            minlength="10"
+                            maxlength="300"
+                            placeholder="npr. Zanima me dostupnost modela Air Max 90 u veličini 43."
+                            required
+                        ></textarea>
+                        <small class="demo-unos"><strong>Demonstracija unosa:</strong> <code>Zanima me dostupnost modela Air Max 90.</code> (min. 10 znakova)</small>
+                    </div>
+
+                    <div class="checkbox-red">
+                        <input type="checkbox" id="uvjeti" name="uvjeti" required>
+                        <label for="uvjeti">Potvrđujem točnost unesenih podataka i pristajem na kontakt <span class="obavezno">*</span></label>
+                    </div>
+
+                    <div class="gumbi-forme">
+                        <button type="submit">Pošalji i provjeri unos</button>
+                        <button type="reset">Očisti polja</button>
+                    </div>
+                </form>
+
+                <aside class="demo-kartica">
+                    <h3>Sažetak HTML5 provjere unosa</h3>
+                    <p>Obrazac koristi ugrađenu HTML5 validaciju bez JavaScripta:</p>
+                    <ul>
+                        <li><strong>Obavezna polja (<code>required</code>):</strong> obrazac se ne može poslati ako je neko polje prazno.</li>
+                        <li><strong>Uzorak znakova (<code>pattern</code>):</strong> provjerava ispravnost slova u imenu i format broja mobitela.</li>
+                        <li><strong>Tip polja (<code>email</code>, <code>tel</code>, <code>number</code>):</strong> automatski provjerava strukturu e-maila i raspon veličine (35–49).</li>
+                        <li><strong>Duljina teksta (<code>minlength</code> / <code>maxlength</code>):</strong> ograničava prekratke i predugačke unose.</li>
+                        <li><strong>Vizualni indikator:</strong> obrub polja postaje zelen za ispravan unos, a crven ako format ne odgovara.</li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Podnožje stranice s povezanim sekcijama i autorstvom -->
+    <footer>
+        <div class="footer-nav">
+            <a href="#vrh">Povratak na vrh &uarr;</a>
+            <a href="#o-modelu">O modelu</a>
+            <a href="#popularni-modeli">Modeli</a>
+            <a href="#tehnologija">Tehnologija</a>
+            <a href="#galerija">Galerija</a>
+            <a href="#kontakt">Kontakt</a>
+        </div>
+        <p>&copy; 2026 Nike Air Max Fan Stranica. Sva prava pridržana.</p>
+        <p>Autor stranice: <strong>Mata Niko Vrbanić</strong></p>
+    </footer>
+
+</body>
+</html>
